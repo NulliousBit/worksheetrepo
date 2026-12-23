@@ -1,0 +1,98 @@
+declare const MESSAGES: {
+    readonly ERROR_REQUEST_METHOD_DUPLICATED: (id: number) => string;
+    readonly ERROR_RESOURCE_TYPE_DUPLICATED: (id: number) => string;
+    readonly ERROR_INVALID_RULE_ID: (id: number) => string;
+    readonly ERROR_INVALID_RULE_PRIORITY: (id: number) => string;
+    readonly ERROR_NO_APPLICABLE_RESOURCE_TYPES: (id: number) => string;
+    readonly ERROR_EMPTY_DOMAINS_LIST: (id: number) => string;
+    readonly ERROR_EMPTY_INITIATOR_DOMAINS_LIST: (id: number) => string;
+    readonly ERROR_EMPTY_REQUEST_DOMAINS_LIST: (id: number) => string;
+    readonly ERROR_EMPTY_TOP_DOMAINS_LIST: (id: number) => string;
+    readonly ERROR_DOMAINS_AND_INITIATOR_DOMAINS_BOTH_SPECIFIED: (id: number) => string;
+    readonly ERROR_EXCLUDED_DOMAINS_AND_EXCLUDED_INITIATOR_DOMAINS_BOTH_SPECIFIED: (id: number) => string;
+    readonly ERROR_EMPTY_RESOURCE_TYPES_LIST: (id: number) => string;
+    readonly ERROR_EMPTY_REQUEST_METHODS_LIST: (id: number) => string;
+    readonly ERROR_EMPTY_URL_FILTER: (id: number) => string;
+    readonly ERROR_INVALID_REDIRECT_URL: (id: number) => string;
+    readonly ERROR_DUPLICATE_IDS: (id: number) => string;
+    readonly ERROR_NON_ASCII_URL_FILTER: (id: number) => string;
+    readonly ERROR_NON_ASCII_DOMAIN: (id: number) => string;
+    readonly ERROR_NON_ASCII_EXCLUDED_DOMAIN: (id: number) => string;
+    readonly ERROR_NON_ASCII_INITIATOR_DOMAIN: (id: number) => string;
+    readonly ERROR_NON_ASCII_EXCLUDED_INITIATOR_DOMAIN: (id: number) => string;
+    readonly ERROR_NON_ASCII_REQUEST_DOMAIN: (id: number) => string;
+    readonly ERROR_NON_ASCII_EXCLUDED_REQUEST_DOMAIN: (id: number) => string;
+    readonly ERROR_NON_ASCII_TOP_DOMAIN: (id: number) => string;
+    readonly ERROR_NON_ASCII_EXCLUDED_TOP_DOMAIN: (id: number) => string;
+    readonly ERROR_INVALID_URL_FILTER: (id: number) => string;
+    readonly ERROR_INVALID_REDIRECT: (id: number) => string;
+    readonly ERROR_INVALID_EXTENSION_PATH: (id: number) => string;
+    readonly ERROR_INVALID_TRANSFORM_SCHEME: (id: number) => string;
+    readonly ERROR_INVALID_TRANSFORM_PORT: (id: number) => string;
+    readonly ERROR_INVALID_TRANSFORM_QUERY: (id: number) => string;
+    readonly ERROR_INVALID_TRANSFORM_FRAGMENT: (id: number) => string;
+    readonly ERROR_QUERY_AND_TRANSFORM_BOTH_SPECIFIED: (id: number) => string;
+    readonly ERROR_JAVASCRIPT_REDIRECT: (id: number) => string;
+    readonly ERROR_EMPTY_REGEX_FILTER: (id: number) => string;
+    readonly ERROR_NON_ASCII_REGEX_FILTER: (id: number) => string;
+    readonly ERROR_INVALID_REGEX_FILTER: (id: number) => string;
+    readonly ERROR_NO_HEADERS_TO_MODIFY_SPECIFIED: (id: number) => string;
+    readonly ERROR_EMPTY_MODIFY_REQUEST_HEADERS_LIST: (id: number) => string;
+    readonly ERROR_EMPTY_MODIFY_RESPONSE_HEADERS_LIST: (id: number) => string;
+    readonly ERROR_INVALID_HEADER_TO_MODIFY_NAME: (id: number) => string;
+    readonly ERROR_INVALID_HEADER_TO_MODIFY_VALUE: (id: number) => string;
+    readonly ERROR_HEADER_VALUE_NOT_SPECIFIED: (id: number) => string;
+    readonly ERROR_HEADER_VALUE_PRESENT: (id: number) => string;
+    readonly ERROR_APPEND_INVALID_REQUEST_HEADER: (id: number) => string;
+    readonly ERROR_REGEX_TOO_LARGE: (id: number) => string;
+    readonly ERROR_MULTIPLE_FILTERS_SPECIFIED: (id: number) => string;
+    readonly ERROR_REGEX_SUBSTITUTION_WITHOUT_FILTER: (id: number) => string;
+    readonly ERROR_INVALID_REGEX_SUBSTITUTION: (id: number) => string;
+    readonly ERROR_INVALID_ALLOW_ALL_REQUESTS_RESOURCE_TYPE: (id: number) => string;
+    readonly ERROR_EMPTY_TAB_IDS_LIST: (id: number) => string;
+    readonly ERROR_TAB_IDS_ON_NON_SESSION_RULE: (id: number) => string;
+    readonly ERROR_TAB_ID_DUPLICATED: (id: number) => string;
+    readonly ERROR_EMPTY_RESPONSE_HEADER_MATCHING_LIST: (id: number) => string;
+    readonly ERROR_EMPTY_EXCLUDED_RESPONSE_HEADER_MATCHING_LIST: (id: number) => string;
+    readonly ERROR_INVALID_MATCHING_RESPONSE_HEADER_NAME: (id: number) => string;
+    readonly ERROR_INVALID_MATCHING_EXCLUDED_RESPONSE_HEADER_NAME: (id: number) => string;
+    readonly ERROR_INVALID_MATCHING_RESPONSE_HEADER_VALUE: (id: number) => string;
+    readonly ERROR_MATCHING_RESPONSE_HEADER_DUPLICATED: (id: number) => string;
+    readonly ERROR_RESPONSE_HEADER_RULE_CANNOT_MODIFY_REQUEST_HEADERS: (id: number) => string;
+    /**
+     * not one of Chrome's ParseResults: the rule does not have the shape of
+     * the API's Rule type, which Chrome's generated schema code refuses
+     * before it parses (the message names the key, as Chrome's does)
+     */
+    readonly ERROR_SCHEMA: (id: number) => string;
+};
+export type ParseError = keyof typeof MESSAGES;
+export declare function parseErrorMessage(error: ParseError, id: number, detail?: string): string;
+/** the messages of rule-count and ruleset errors (constants.cc) */
+export declare const LIMIT_MESSAGES: {
+    readonly dynamicRuleCount: "Dynamic rule count exceeded.";
+    readonly dynamicUnsafeRuleCount: "Dynamic unsafe rule count exceeded.";
+    readonly dynamicRegexRuleCount: "Dynamic rule count for regex rules exceeded.";
+    readonly sessionRuleCount: "Session rule count exceeded.";
+    readonly sessionUnsafeRuleCount: "Session unsafe rule count exceeded.";
+    readonly sessionRegexRuleCount: "Session rule count for regex rules exceeded.";
+    readonly invalidRulesetId: (id: string) => string;
+    readonly enabledRulesetsRuleCount: "The set of enabled rulesets exceeds the rule count limit.";
+    readonly enabledRulesetsRegexRuleCount: "The set of enabled rulesets exceeds the regular expression rule count limit.";
+    readonly enabledRulesetCount: "The number of enabled static rulesets exceeds the enabled ruleset count limit.";
+    readonly disabledStaticRuleCount: "The number of disabled static rules exceeds the disabled rule count limit.";
+    readonly incrementWithoutBadge: "Cannot increment action count unless displaying action count as badge text.";
+    readonly invalidTestUrl: "Invalid test request URL.";
+    readonly invalidTestInitiator: "Invalid test request initiator.";
+    readonly invalidTestTabId: "Invalid test request tab ID.";
+    readonly invalidTestTopUrl: "Invalid test request top URL.";
+    readonly listNotPassed: "Rules file must contain a list.";
+    readonly ruleCountExceeded: "Rule count exceeded. Some rules were ignored.";
+    readonly regexRuleCountExceeded: "Regular expression rule count exceeded. Some rules were ignored.";
+    readonly enabledRuleCountExceeded: "The number of enabled rules exceeds the API limits. Some rulesets will be ignored.";
+    readonly enabledRegexRuleCountExceeded: "The number of enabled regular expression rules exceeds the API limits. Some rulesets will be ignored.";
+    readonly ruleNotParsed: (where: string, error: string) => string;
+    readonly tooManyParseFailures: (n: number) => string;
+    readonly indexingRuleLimit: (id: string) => string;
+};
+export {};
